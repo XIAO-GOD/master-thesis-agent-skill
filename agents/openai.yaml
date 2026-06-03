@@ -1,0 +1,7 @@
+version: 1
+display_name: Master Thesis Agent Skill
+short_description: Build an evidence-grounded master's thesis workflow from completed research materials.
+default_prompt: >
+  Use this skill to convert finished or mostly finished academic work into a
+  structured master's-thesis drafting pipeline with scanning, outlining,
+  chapter prompts, and review.

@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "master-thesis-agent-skill"
+version = "0.1.0"
+description = "AI agent skill for drafting a master's thesis from completed research work."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "XIAO-GOD" }
+]
+keywords = [
+  "ai-agent",
+  "master-thesis",
+  "academic-writing",
+  "langgraph",
+  "pydantic",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Education",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Text Processing",
+]
+dependencies = [
+  "pydantic>=2.7,<3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "langgraph>=0.2.0",
+  "pytest>=8.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/XIAO-GOD/master-thesis-agent-skill"
+Repository = "https://github.com/XIAO-GOD/master-thesis-agent-skill"
+Issues = "https://github.com/XIAO-GOD/master-thesis-agent-skill/issues"
+
+[tool.setuptools]
+packages = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

@@ -1,44 +1,60 @@
 # master-thesis-agent-skill
 
-An open-source AI agent skill for drafting a master's thesis from completed research materials, existing drafts, figures, code, notes, and verified references.
+An open-source AI agent skill for turning completed research materials into a master's-thesis drafting workflow.
 
 ## What It Does
 
-This repository provides a reusable Python skill layer for academic-writing agents. Its core function is:
+This repository provides a reusable planning layer for thesis-writing agents. Its main job is to help an LLM system:
 
-- turn finished or mostly finished work into a structured master's-thesis drafting workflow
-- keep the process evidence-grounded
-- generate outline, chapter, figure, and review prompts for downstream LLM agents
-- prevent common failures such as fabricated data, unsupported conclusions, and fake references
+- scan completed work products such as drafts, figures, datasets, code, notes, and references
+- build an evidence-grounded thesis outline
+- generate chapter-by-chapter drafting prompts
+- generate review prompts for final academic quality control
+- avoid fabricated data, unsupported claims, and fake references
 
 ## Repository Structure
 
 ```text
 master-thesis-agent-skill/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── agents/
+│   └── openai.yaml
+├── examples/
+│   └── integration_demo.py
 ├── src/
 │   ├── __init__.py
 │   └── my_skill.py
-├── examples/
-│   └── integration_demo.py
 ├── tests/
 │   └── test_my_skill.py
 ├── .gitignore
 ├── LICENSE
+├── pyproject.toml
 ├── README.md
-└── requirements.txt
+├── requirements.txt
+└── SKILL.md
 ```
 
 ## Installation
+
+Minimal install:
 
 ```bash
 pip install -r requirements.txt
 ```
 
+Editable install for development:
+
+```bash
+pip install -e .[dev]
+```
+
 ## Environment Variables
 
-This repository itself does not force a specific LLM provider. If you connect it to a real model runtime, configure the provider key you use.
+This repository does not force a single LLM provider. If you connect it to a real model backend, configure the provider key required by your own runtime.
 
-Example for OpenAI-compatible usage:
+Example:
 
 ```bash
 export OPENAI_API_KEY="your_api_key_here"
@@ -78,8 +94,10 @@ skill = CompletedWorkThesisSkill(profile_name="default")
 bundle = skill.build_bundle(request)
 
 print(bundle.system_prompt)
+print(bundle.scan_prompt)
 print(bundle.outline_prompt)
 print(bundle.chapter_prompts["第1章 绪论"])
+print(bundle.review_prompt)
 ```
 
 ## LangGraph Integration Demo
@@ -92,10 +110,17 @@ examples/integration_demo.py
 
 It demonstrates how to:
 
-1. validate project input with Pydantic
-2. build a thesis prompt bundle
-3. feed the bundle into a simple graph workflow
-4. run outline and review stages
+1. validate input with Pydantic
+2. build a thesis-planning bundle
+3. pass prompts into a graph workflow
+4. run drafting and review stages
+
+## Included Open-Source Project Files
+
+- `pyproject.toml`: packaging and dependency metadata
+- `.github/workflows/ci.yml`: GitHub Actions test workflow
+- `SKILL.md`: skill-level usage guide for agent platforms
+- `agents/openai.yaml`: simple UI metadata for skill discovery
 
 ## Design Principles
 
@@ -103,7 +128,7 @@ It demonstrates how to:
 - Never fabricate data, references, parameters, or conclusions.
 - Mark missing information explicitly.
 - Keep conclusions conservative and reviewable.
-- Separate planning from drafting so agents can be audited stage by stage.
+- Separate scanning, outlining, drafting, and review.
 
 ## Testing
 
@@ -111,11 +136,17 @@ It demonstrates how to:
 pytest
 ```
 
-## Suggested Next Steps
+## GitHub Actions
 
-If you want to publish this on GitHub as a stronger open-source project, the next useful additions would be:
+This repository includes a CI workflow that:
 
-- `pyproject.toml` for packaging
-- optional OpenAI / Anthropic / local-model adapters
-- figure-manifest and reference-normalization helpers
+- installs the project with development dependencies
+- runs the test suite on Python 3.10, 3.11, and 3.12
+
+## Suggested Next Extensions
+
 - institution-specific thesis templates
+- reference normalization helpers
+- figure manifest generators
+- direct OpenAI / Anthropic / local-model adapters
+- DOCX export plugins
